@@ -1,3 +1,4 @@
+import argparse
 from flask import Flask, render_template, request,  redirect, url_for
 from fitparse import FitFile
 import io
@@ -238,21 +239,45 @@ def shutdown():
     return "", 204
 
 
-def open_browser():
-    webbrowser.open("http://localhost:5000/")
+def parse_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
 
-def main(different_start_date: date | None = None):
-    print("Lade die Garmin Aktivitäten herunter. Bitte warten... ")
+
+    parser.add_argument("-d", "--start-date",
+                        dest="start_date",
+                        type=date.fromisoformat,
+                        default=None,
+                        help="Start date in YYYY-MM-DD format")
+    parser.add_argument("--end-date",
+                        dest="end_date",
+                        type=date.fromisoformat,
+                        default=None,
+                        help="End date in YYYY-MM-DD format")
+
+    args = parser.parse_args()
+
+    if args.start_date is None:
+        args.start_date = get_last_entry_date()
+
+    return args
+
+
+def main(different_start_date: date | None = None,
+         different_end_date: date | None = None):
     print("Drücke Ctrl+C, um abzubrechen.")
 
-    # get the start date
-    start_date = different_start_date or get_last_entry_date()
-    if start_date is None:
-        raise ValueError("No start date specified.")
+    args = parse_arguments()
 
+    # get the dates
+    start_date: date = different_start_date or args.start_date
+    end_date: date = different_end_date or args.end_date
+
+    print("Lade die Garmin Aktivitäten herunter. Bitte warten... ")
     # get the activities
-    fetch_and_cache_activities(start_date=start_date, end_date=None)
+    fetch_and_cache_activities(start_date=start_date, end_date=end_date)
 
+    def open_browser():
+        webbrowser.open("http://localhost:5000/")
     # this should automatically open a browser window
     if os.environ.get("WERKZEUG_RUN_MAIN") != "true":
         threading.Timer(1, open_browser).start()

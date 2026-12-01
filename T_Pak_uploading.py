@@ -1,4 +1,4 @@
-from time import sleep
+import sys
 import requests
 from fitparse import FitFile
 from User_Information_parser import get_token, get_user_id
@@ -127,9 +127,11 @@ def get_last_entry_date():
         response = requests.get("https://www.t-pak.ch/api/activities/last-diary-entry", headers=headers)
         response.raise_for_status()
     except requests.exceptions.HTTPError:
-        print("Please make sure your t-pak token is up to date!")
-        sleep(3)
-        return None
+        print("Please check your internet connection and make sure your t-pak token is up to date!")
+        sys.exit(1)
+    except Exception:
+        print("No start date specified or retrievable!")
+        sys.exit(1)
 
     date_str = response.text.strip('"')          # "YYYY-MM-DD"
 
