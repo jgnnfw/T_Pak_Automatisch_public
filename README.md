@@ -2,43 +2,36 @@
 
 Dies ist ein Programm zum einfacheren Ausfüllen von T-Pak. Deine Garmin Aktivitäten werden heruntergeladen und automatisch auf T-Pak geladen. Insbesondere Intensitätsbereiche werden direkt aus den bei Garmin gespeicherten Bereichen übertragen.
 
+Lücken im vorherigen T-Pak eintragen können nun mit dem manuellen Eingeben von Start- und Enddatum behoben werden!
+
 ## Anforderungen
 
 - Laptop oder PC nötig
 - Aktivitäten müssen mit Garmin aufgenommen sein
-- Lücken in vorheriger T-Pak Ausfüllung können vom Programm (noch) nicht erkannt werden
 
-## Programm ausführen
+## Initialisation
 
-### Python und Git herunterladen
-
-Folgt bald...
-
-### Programm herunterladen
-
-Den folgenden Code solltest du mit installiertem python und git in deinem Terminal ausführen. Er lädt das vorliegende Programm herunter, erstellt dann eine neue python Umgebung, lädt die nötigen externen Programme herunter und benennt ein Dokument um. 
-
-(Windows in der `Eingabeaufforderung`, für andere Betriebssysteme leichte Abänderungen nötig.)
-```bash
-cd <C:\Pfad\zu\lokalem\Speicherort\für\Programm>
-git clone https://github.com/jgnnfw/T_Pak_Automatisch_public
-cd T_Pak_Automatisch_public
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.text
-rename User_Sensible_Information_TEMPLATE.ini User_Sensible_Information.ini
-```
-
-Öffne dann die Datei `User_Sensible_Information.ini` (Sollte jetzt so umbenennt worden sein) in einem Text editor und gebe deine Daten ein. Ändere nichts an der Struktur der Datei! Speichere die Datei danach.
-
-### Ausführen
+Clone das GitHub Repository und lade die notwendigen Bibliotheken herunter.
 
 ```bash
-cd <C:\Pfad\zu\lokalem\Speicherort\für\Programm>
-cd T_Pak_Automatisch_public
-.venv\Scripts\python.exe web_app.py
+pip install -r requirements.txt
 ```
 
-Falls alles funktioniert, sollten einige Zeilen in der Konsole auftauchen und nach etwa 10 Sekunden ein Fenster im Browser erscheinen, das etwa weitere 5 Sekunden für das Laden braucht.
+Benenne die Datei `User_Sensible_Information_TEMPLATE.ini` zu `User_Sensible_Information.ini` um. Öffne sie in einem Text-Editor und gebe deine Daten ein. Ändere nichts an der Struktur der Datei! Speichere die Datei danach.
+
+## Ausführen
+
+```bash
+python web_app.py [OPTIONS]
+```
+
+| Argument             | Beschreibung                    | Format       | Standardwert                  |
+|----------------------|---------------------------------|--------------|-------------------------------|
+| `-d`, `--start-date` | Startdatum                      | `YYYY-MM-DD` | Tag des letzten T-Pak Eintrag |
+| `-e`, `--end-date`   | Enddatum                        | `YYYY-MM-DD` | Heute                         |
+| `-h`, `--help`       | Zeigt die verfügbaren Argumente |              |                               |
+
+Das Start- und Enddatum sind optional. Ansonsten werden Standardwerte verwendet. Die Applikation braucht einige Zeit, und je mehr Aktivitäten, desto länger.
 
 ## Eintragen
 
@@ -53,12 +46,8 @@ Bei allen Aktivitäten, bei denen `OL Wettkampf` ausgewählt wurde, sucht das Pr
 
 ## Bugs/Probleme/FAQ
 
-- Beim ersten Mal hochladen mit diesem Programm sollten keine Lücken mehr in der Nachtragung des T-Pak vorhanden sein. Falls diese existieren, entweder manuell nachtragen oder die Aktivitäten nach der Lücke löschen, damit das Programm alle erneut hochladen kann. Eine Option mit Startdatum wurde (noch) nicht entwickelt.
-- Die Software wurde für Laptops/PCs entwickelt und sollte nicht auf kleineren Bildschirmen verwendet werden.
+- Das User-Interface wurde für Laptops/PCs entwickelt und könnte nicht auf kleineren Bildschirmen schlecht sein.
 - Es wurde absichtlich kein Kommentarfeld oder weitere Felder hinzugefügt, die manuell übertragen werden müssen. Wenn nötig, bitte den `M`-Button klicken und die Aktivität manuell auf T-Pak hochladen.
 
-Bugs bitte via github Issue melden. Pull-request und Forks sind willkommen.
+Bugs bitte via github Issue melden.
 
-## KI Verwendung
-
-Grosse Teile dieses Programms basieren auf Antworten von Claude.

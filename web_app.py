@@ -248,7 +248,7 @@ def parse_arguments() -> argparse.Namespace:
                         type=date.fromisoformat,
                         default=None,
                         help="Start date in YYYY-MM-DD format")
-    parser.add_argument("--end-date",
+    parser.add_argument("-e", "--end-date",
                         dest="end_date",
                         type=date.fromisoformat,
                         default=None,
